@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   AutoPartsHub — Clean White Professional Design System
+   OKLCH tokens: raw "L C H" values (no oklch() wrapper)
+   ============================================================ */
+
+/* Font faces */
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("/assets/fonts/CabinetGrotesk-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/assets/fonts/Satoshi-Variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* ── Core Palette: White/Off-White + Slate + Amber Accent ── */
+    --background: 0.985 0.002 240;
+    --foreground: 0.18 0.01 250;
+
+    /* Cards: pure white with slight warmth */
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.01 250;
+
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.01 250;
+
+    /* Primary: deep slate/charcoal */
+    --primary: 0.22 0.015 255;
+    --primary-foreground: 0.99 0 0;
+
+    /* Secondary: light silver */
+    --secondary: 0.95 0.003 255;
+    --secondary-foreground: 0.22 0.015 255;
+
+    /* Muted: soft grey */
+    --muted: 0.96 0.002 240;
+    --muted-foreground: 0.52 0.01 250;
+
+    /* Accent: warm amber */
+    --accent: 0.78 0.12 65;
+    --accent-foreground: 0.18 0.01 250;
+
+    /* Destructive */
+    --destructive: 0.57 0.245 27.3;
+    --destructive-foreground: 0.99 0 0;
+
+    /* Borders: very light */
+    --border: 0.905 0.003 240;
+    --input: 0.905 0.003 240;
+    --ring: 0.78 0.12 65;
+
+    /* Charts */
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+
+    /* Sidebar */
+    --sidebar: 0.99 0.001 240;
+    --sidebar-foreground: 0.18 0.01 250;
+    --sidebar-primary: 0.22 0.015 255;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.95 0.003 255;
+    --sidebar-accent-foreground: 0.22 0.015 255;
+    --sidebar-border: 0.905 0.003 240;
+    --sidebar-ring: 0.78 0.12 65;
+
+    /* Custom tokens */
+    --amber: 0.78 0.12 65;
+    --amber-light: 0.92 0.08 70;
+    --amber-dark: 0.58 0.14 55;
+    --slate-deep: 0.22 0.015 255;
+    --silver: 0.72 0.008 250;
+    --glass-bg: 1 0 0 / 0.82;
+    --glass-border: 1 0 0 / 0.45;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Satoshi", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Cabinet Grotesk", sans-serif;
+  }
+}
+
+/* ── Glassmorphism Utility ── */
+@layer utilities {
+  .glass-card {
+    background: oklch(var(--glass-bg));
+    border: 1px solid oklch(var(--glass-border));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .glass-nav {
+    background: oklch(1 0 0 / 0.92);
+    border-bottom: 1px solid oklch(var(--border));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .text-amber {
+    color: oklch(var(--amber));
+  }
+
+  .bg-amber {
+    background-color: oklch(var(--amber));
+  }
+
+  .bg-amber-light {
+    background-color: oklch(var(--amber-light));
+  }
+
+  .border-amber {
+    border-color: oklch(var(--amber));
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .section-scroll {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    padding-bottom: 0.75rem;
+  }
+
+  .section-scroll::-webkit-scrollbar {
+    height: 4px;
+  }
+  .section-scroll::-webkit-scrollbar-track {
+    background: oklch(var(--muted));
+    border-radius: 999px;
+  }
+  .section-scroll::-webkit-scrollbar-thumb {
+    background: oklch(var(--amber));
+    border-radius: 999px;
+  }
+}
