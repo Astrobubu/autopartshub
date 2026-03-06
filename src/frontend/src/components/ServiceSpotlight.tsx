@@ -93,25 +93,30 @@ export function ServiceSpotlight() {
   };
 
   return (
-    <section className="py-14 bg-amber/5 border-y border-amber/15">
+    <section className="py-14 bg-card border-y border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section header */}
-        <div className="flex items-center gap-3 mb-8">
-          <div className="w-9 h-9 rounded-xl bg-amber/15 border border-amber/25 flex items-center justify-center text-amber flex-shrink-0">
-            <Clock className="w-4.5 h-4.5" />
+        <div className="flex items-center justify-between mb-8">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-foreground flex items-center justify-center text-background flex-shrink-0">
+              <Clock className="w-4.5 h-4.5" />
+            </div>
+            <div>
+              <h2 className="font-display text-2xl font-bold text-foreground">
+                Quick Services
+              </h2>
+              <p className="text-sm text-muted-foreground mt-0.5">
+                Professional services — no parts purchase required
+              </p>
+            </div>
           </div>
-          <div>
-            <h2 className="font-display text-2xl font-bold text-foreground">
-              Quick Services
-            </h2>
-            <p className="text-sm text-muted-foreground mt-0.5">
-              Professional services — no parts purchase required
-            </p>
-          </div>
+          <span className="text-xs text-muted-foreground bg-secondary px-2.5 py-1 rounded-full border border-border hidden sm:block">
+            {SERVICES.length} services
+          </span>
         </div>
 
         {/* Services grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {SERVICES.map((service, i) => (
             <motion.div
               key={service.id}
@@ -119,38 +124,37 @@ export function ServiceSpotlight() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.3, delay: i * 0.06 }}
-              className="bg-card rounded-2xl border border-border shadow-card p-4 flex items-start gap-4 hover:shadow-card-hover transition-all duration-200"
+              className="bg-background rounded-2xl border border-border p-4 flex flex-col gap-3 hover:shadow-card transition-all duration-200"
               data-ocid={`service.item.${i + 1}`}
             >
-              {/* Icon */}
-              <div
-                className={`w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 ${service.iconBg} ${service.iconColor}`}
-              >
-                {service.icon}
-              </div>
-
-              {/* Content */}
-              <div className="flex-1 min-w-0">
-                <div className="flex items-start justify-between gap-2">
+              <div className="flex items-center gap-3">
+                <div
+                  className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${service.iconBg} ${service.iconColor}`}
+                >
+                  {service.icon}
+                </div>
+                <div className="flex-1 min-w-0">
                   <h3 className="font-display font-semibold text-sm text-foreground leading-tight">
                     {service.name}
                   </h3>
-                  <span className="flex-shrink-0 text-xs font-bold text-amber whitespace-nowrap">
+                  <span className="text-xs font-bold text-foreground/70 mt-0.5 block">
                     From ${service.fromPrice}
                   </span>
                 </div>
-                <p className="text-[11px] text-muted-foreground mt-1.5 leading-relaxed line-clamp-2">
-                  {service.description}
-                </p>
-                <Button
-                  size="sm"
-                  onClick={() => handleEnquire(service.name)}
-                  className="mt-3 h-7 px-3 text-[11px] font-semibold rounded-lg bg-foreground/5 border border-border text-foreground hover:bg-foreground hover:text-background transition-colors"
-                  data-ocid={`service.secondary_button.${i + 1}`}
-                >
-                  Book / Enquire
-                </Button>
               </div>
+
+              <p className="text-[11px] text-muted-foreground leading-relaxed line-clamp-2">
+                {service.description}
+              </p>
+
+              <Button
+                size="sm"
+                onClick={() => handleEnquire(service.name)}
+                className="w-full h-9 text-xs font-semibold rounded-xl bg-foreground text-background hover:bg-foreground/90 transition-colors mt-auto"
+                data-ocid={`service.secondary_button.${i + 1}`}
+              >
+                Book / Enquire
+              </Button>
             </motion.div>
           ))}
         </div>

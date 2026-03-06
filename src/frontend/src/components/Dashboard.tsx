@@ -1,13 +1,21 @@
 import {
   ArrowUpRight,
   CheckCircle2,
+  CircuitBoard,
   Cpu,
+  Disc3,
+  Fan,
+  Flame,
   Fuel,
+  Gauge,
+  Gem,
   Lightbulb,
   Package,
   RefreshCw,
   Settings2,
+  ShieldCheck,
   Sparkles,
+  SunDim,
   Tag,
   Users,
   Wrench,
@@ -86,6 +94,23 @@ function filterParts(
   }
   return parts.filter((p) => p.category === activeCategory);
 }
+
+const CATEGORY_ICONS: Record<string, import("react").ReactNode> = {
+  [Category.engine]: <Gauge className="w-4.5 h-4.5" />,
+  [Category.brakes]: <Disc3 className="w-4.5 h-4.5" />,
+  [Category.suspension]: <Settings2 className="w-4.5 h-4.5" />,
+  [Category.wheels]: <Disc3 className="w-4.5 h-4.5" />,
+  [Category.exhaust]: <Flame className="w-4.5 h-4.5" />,
+  [Category.lighting]: <SunDim className="w-4.5 h-4.5" />,
+  [Category.bumper]: <ShieldCheck className="w-4.5 h-4.5" />,
+  [Category.interior]: <Gem className="w-4.5 h-4.5" />,
+  electronics: <CircuitBoard className="w-4.5 h-4.5" />,
+  fuelSystem: <Fuel className="w-4.5 h-4.5" />,
+  transmission: <Settings2 className="w-4.5 h-4.5" />,
+  cooling: <Fan className="w-4.5 h-4.5" />,
+  ignition: <Zap className="w-4.5 h-4.5" />,
+  accessories: <Sparkles className="w-4.5 h-4.5" />,
+};
 
 // Mock additional car details
 const CAR_DETAILS = {
@@ -242,7 +267,7 @@ export function Dashboard({ carProfile }: DashboardProps) {
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, delay: 0.1 }}
-          className="mb-6 rounded-2xl border border-amber/20 bg-gradient-to-r from-amber/8 via-amber/4 to-transparent px-5 py-4 flex items-center justify-between flex-wrap gap-4"
+          className="mb-6 rounded-2xl border border-border bg-card px-5 py-4 flex items-center justify-between flex-wrap gap-4 shadow-card"
         >
           <div>
             <h1 className="font-display text-xl font-bold text-foreground">
@@ -254,48 +279,89 @@ export function Dashboard({ carProfile }: DashboardProps) {
             </p>
           </div>
           <div className="flex items-center gap-2 flex-wrap">
-            <div className="flex items-center gap-1.5 text-xs bg-card border border-border rounded-xl px-3 py-1.5">
-              <Package className="w-3.5 h-3.5 text-amber" />
+            <div className="flex items-center gap-1.5 text-xs bg-secondary border border-border rounded-xl px-3 py-1.5">
+              <Package className="w-3.5 h-3.5 text-foreground/50" />
               <span className="font-semibold text-foreground">
                 {allParts.length}
               </span>
-              <span className="text-muted-foreground">Total Parts</span>
+              <span className="text-muted-foreground">Parts</span>
             </div>
-            <div className="flex items-center gap-1.5 text-xs bg-card border border-border rounded-xl px-3 py-1.5">
-              <Cpu className="w-3.5 h-3.5 text-amber" />
+            <div className="flex items-center gap-1.5 text-xs bg-secondary border border-border rounded-xl px-3 py-1.5">
+              <Cpu className="w-3.5 h-3.5 text-foreground/50" />
               <span className="font-semibold text-foreground">
                 {totalCategories}
               </span>
               <span className="text-muted-foreground">Categories</span>
             </div>
-            <div className="flex items-center gap-1.5 text-xs bg-red-50 border border-red-200 rounded-xl px-3 py-1.5">
+            <div className="flex items-center gap-1.5 text-xs bg-red-50 border border-red-100 rounded-xl px-3 py-1.5">
               <Tag className="w-3.5 h-3.5 text-red-500" />
               <span className="font-semibold text-red-600">{totalOnSale}</span>
-              <span className="text-red-500">On Sale</span>
+              <span className="text-red-500/80">On Sale</span>
             </div>
           </div>
         </motion.div>
 
-        {/* ── Category Filter Pills ── */}
-        <div className="mb-8">
-          <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
-            {CATEGORY_FILTERS.map((filter) => (
-              <button
-                type="button"
-                key={filter.value}
-                onClick={() => setActiveCategory(filter.value)}
-                className={`flex-shrink-0 px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 ${
-                  activeCategory === filter.value
-                    ? "bg-foreground text-background shadow-soft"
-                    : "bg-card border border-border text-muted-foreground hover:text-foreground hover:border-foreground/30"
-                }`}
-                data-ocid="dashboard.category_filter.tab"
+        {/* ── Browse by Category Grid ── */}
+        <motion.div
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: 0.15 }}
+          className="mb-8"
+        >
+          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-2">
+            <button
+              type="button"
+              onClick={() => setActiveCategory("all")}
+              className={`flex flex-col items-center gap-1.5 px-2 py-3 rounded-xl border text-center transition-all duration-200 text-xs font-semibold ${
+                activeCategory === "all"
+                  ? "bg-foreground text-background border-foreground shadow-soft"
+                  : "bg-card border-border text-muted-foreground hover:text-foreground hover:border-foreground/20 hover:shadow-card"
+              }`}
+              data-ocid="dashboard.category_filter.tab"
+            >
+              <Package className="w-4.5 h-4.5" />
+              <span className="leading-tight">All Parts</span>
+              <span
+                className={`text-[10px] font-normal ${activeCategory === "all" ? "opacity-70" : "text-muted-foreground"}`}
               >
-                {filter.label}
-              </button>
-            ))}
+                {allParts.length}
+              </span>
+            </button>
+            {CATEGORY_FILTERS.filter((f) => f.value !== "all").map((cat) => {
+              const count =
+                cat.value in EXTENDED_CATEGORY_LABELS
+                  ? allParts.filter(
+                      (p) =>
+                        p.categoryLabel === EXTENDED_CATEGORY_LABELS[cat.value],
+                    ).length
+                  : allParts.filter((p) => p.category === cat.value).length;
+
+              return (
+                <button
+                  key={cat.value}
+                  type="button"
+                  onClick={() => setActiveCategory(cat.value)}
+                  className={`flex flex-col items-center gap-1.5 px-2 py-3 rounded-xl border text-center transition-all duration-200 text-xs font-semibold ${
+                    activeCategory === cat.value
+                      ? "bg-foreground text-background border-foreground shadow-soft"
+                      : "bg-card border-border text-muted-foreground hover:text-foreground hover:border-foreground/20 hover:shadow-card"
+                  }`}
+                  data-ocid="dashboard.category_filter.tab"
+                >
+                  {CATEGORY_ICONS[cat.value] ?? (
+                    <Wrench className="w-4.5 h-4.5" />
+                  )}
+                  <span className="leading-tight">{cat.label}</span>
+                  <span
+                    className={`text-[10px] font-normal ${activeCategory === cat.value ? "opacity-70" : "text-muted-foreground"}`}
+                  >
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
           </div>
-        </div>
+        </motion.div>
 
         {/* ── Sections ── */}
         <div className="space-y-14">
@@ -339,7 +405,7 @@ export function Dashboard({ carProfile }: DashboardProps) {
           {(wheelsUpgrades.length > 0 || wheelsReplacement.length > 0) && (
             <section className="space-y-6">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-secondary flex items-center justify-center text-amber flex-shrink-0">
+                <div className="w-8 h-8 rounded-xl bg-foreground flex items-center justify-center text-background flex-shrink-0">
                   <Settings2 className="w-4 h-4" />
                 </div>
                 <div>
@@ -355,9 +421,8 @@ export function Dashboard({ carProfile }: DashboardProps) {
               {wheelsUpgrades.length > 0 && (
                 <div>
                   <h3 className="font-display text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber inline-block" />
                     Rims &amp; Alloys
-                    <span className="text-xs font-normal text-muted-foreground ml-1">
+                    <span className="text-xs font-normal text-muted-foreground">
                       — click a wheel to see tyre pairings
                     </span>
                   </h3>
@@ -374,8 +439,7 @@ export function Dashboard({ carProfile }: DashboardProps) {
 
               {wheelsReplacement.length > 0 && (
                 <div>
-                  <h3 className="font-display text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-slate-400 inline-block" />
+                  <h3 className="font-display text-sm font-semibold text-foreground mb-3">
                     Tyres &amp; Rubber
                   </h3>
                   <div className="section-scroll pb-3">
@@ -414,53 +478,6 @@ export function Dashboard({ carProfile }: DashboardProps) {
             </div>
           )}
         </div>
-
-        {/* ── Category Quick-Access Grid ── */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mt-16 mb-4"
-        >
-          <h2 className="font-display text-base font-bold text-foreground mb-4 flex items-center gap-2">
-            <Zap className="w-4 h-4 text-amber" />
-            Browse by Category
-          </h2>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-2">
-            {CATEGORY_FILTERS.filter((f) => f.value !== "all").map((cat) => {
-              const count =
-                cat.value in EXTENDED_CATEGORY_LABELS
-                  ? allParts.filter(
-                      (p) =>
-                        p.categoryLabel === EXTENDED_CATEGORY_LABELS[cat.value],
-                    ).length
-                  : allParts.filter((p) => p.category === cat.value).length;
-
-              return (
-                <button
-                  key={cat.value}
-                  type="button"
-                  onClick={() => setActiveCategory(cat.value)}
-                  className={`flex flex-col items-center gap-1.5 px-3 py-3 rounded-xl border text-center transition-all duration-200 text-xs font-semibold ${
-                    activeCategory === cat.value
-                      ? "bg-foreground text-background border-foreground"
-                      : "bg-card border-border text-foreground hover:border-amber/50 hover:bg-amber/5"
-                  }`}
-                  data-ocid="dashboard.category_filter.tab"
-                >
-                  <Wrench className="w-4 h-4 opacity-70" />
-                  <span className="leading-tight">{cat.label}</span>
-                  <span
-                    className={`text-[10px] font-normal ${activeCategory === cat.value ? "opacity-70" : "text-muted-foreground"}`}
-                  >
-                    {count} parts
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </motion.div>
 
         {/* ── Footer ── */}
         <footer className="mt-16 pt-8 border-t border-border text-center">
