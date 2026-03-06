@@ -12,23 +12,23 @@ export function AccessoriesSection() {
   return (
     <section className="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       {/* Section header */}
-      <div className="flex items-center gap-3 mb-6">
-        <div className="w-9 h-9 rounded-xl bg-amber/10 border border-amber/20 flex items-center justify-center text-amber flex-shrink-0">
-          <Sparkles className="w-4.5 h-4.5" />
+      <div className="flex items-center justify-between mb-6">
+        <div className="flex items-center gap-3">
+          <div className="w-9 h-9 rounded-xl bg-foreground flex items-center justify-center text-background flex-shrink-0">
+            <Sparkles className="w-4.5 h-4.5" />
+          </div>
+          <div>
+            <h2 className="font-display text-2xl font-bold text-foreground">
+              Shop Accessories
+            </h2>
+            <p className="text-sm text-muted-foreground mt-0.5">
+              Upgrades for any car — no VIN required
+            </p>
+          </div>
         </div>
-        <div>
-          <h2 className="font-display text-2xl font-bold text-foreground">
-            Shop Accessories
-          </h2>
-          <p className="text-sm text-muted-foreground mt-0.5">
-            Upgrades for any car — no VIN required
-          </p>
-        </div>
-        <div className="ml-auto flex-shrink-0">
-          <span className="text-xs text-muted-foreground bg-secondary px-2.5 py-1 rounded-full border border-border">
-            {accessories.length} items
-          </span>
-        </div>
+        <span className="text-xs text-muted-foreground bg-secondary px-2.5 py-1 rounded-full border border-border hidden sm:block">
+          {accessories.length} items
+        </span>
       </div>
 
       {/* Accessories grid — horizontal scroll on mobile, 3-col grid on desktop */}

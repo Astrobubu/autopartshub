@@ -99,7 +99,7 @@ export function CartSheet({ open, onClose }: CartSheetProps) {
         <SheetHeader className="px-6 py-5 border-b border-border flex-shrink-0">
           <div className="flex items-center justify-between">
             <SheetTitle className="font-display font-bold text-lg flex items-center gap-2">
-              <ShoppingBag className="w-5 h-5 text-amber" />
+              <ShoppingBag className="w-5 h-5 text-foreground/70" />
               Your Cart
               {totalItems > 0 && (
                 <span className="text-sm font-normal text-muted-foreground">
@@ -313,7 +313,7 @@ export function CartSheet({ open, onClose }: CartSheetProps) {
                 <div className="flex items-center justify-between">
                   <div>
                     <Label className="text-sm font-semibold text-foreground flex items-center gap-2">
-                      <Truck className="w-4 h-4 text-amber" />
+                      <Truck className="w-4 h-4 text-foreground/70" />
                       Home Service
                     </Label>
                     <p className="text-xs text-muted-foreground mt-0.5">
@@ -339,21 +339,21 @@ export function CartSheet({ open, onClose }: CartSheetProps) {
                     >
                       <div className="space-y-1.5">
                         <Label className="text-xs font-medium text-foreground flex items-center gap-1.5">
-                          <MapPin className="w-3.5 h-3.5 text-amber" />
+                          <MapPin className="w-3.5 h-3.5 text-foreground/70" />
                           Pickup Address
                         </Label>
                         <Input
                           placeholder="Enter your full address..."
                           value={pickupAddress}
                           onChange={(e) => setPickupAddress(e.target.value)}
-                          className="rounded-xl h-9 text-sm border-border focus-visible:ring-amber/40"
+                          className="rounded-xl h-9 text-sm border-border focus-visible:ring-foreground/20"
                           data-ocid="cart.address_input"
                         />
                       </div>
 
                       {totalInstallTime > 0 && (
-                        <div className="flex items-center gap-2 p-3 rounded-xl bg-amber/10 border border-amber/20">
-                          <CalendarClock className="w-4 h-4 text-amber flex-shrink-0" />
+                        <div className="flex items-center gap-2 p-3 rounded-xl bg-muted/50 border border-border">
+                          <CalendarClock className="w-4 h-4 text-foreground/60 flex-shrink-0" />
                           <div>
                             <p className="text-xs font-semibold text-foreground">
                               Estimated completion: {estimatedDays} day

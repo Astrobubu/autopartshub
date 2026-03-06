@@ -22,26 +22,28 @@ export function PartsSection({
   if (parts.length === 0) return null;
 
   return (
-    <section className="space-y-4">
-      <div className="flex items-center gap-3">
-        {icon && (
-          <div className="w-8 h-8 rounded-xl bg-secondary flex items-center justify-center text-amber flex-shrink-0">
-            {icon}
-          </div>
-        )}
-        <div>
-          <h2 className="font-display text-lg font-bold text-foreground">
-            {title}
-          </h2>
-          {subtitle && (
-            <p className="text-xs text-muted-foreground mt-0.5">{subtitle}</p>
+    <section className="space-y-5">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          {icon && (
+            <div className="w-8 h-8 rounded-xl bg-foreground flex items-center justify-center text-background flex-shrink-0">
+              {icon}
+            </div>
           )}
+          <div>
+            <h2 className="font-display text-lg font-bold text-foreground">
+              {title}
+            </h2>
+            {subtitle && (
+              <p className="text-xs text-muted-foreground mt-0.5">
+                {subtitle}
+              </p>
+            )}
+          </div>
         </div>
-        <div className="ml-auto flex-shrink-0">
-          <span className="text-xs text-muted-foreground bg-secondary px-2.5 py-1 rounded-full border border-border">
-            {parts.length} items
-          </span>
-        </div>
+        <span className="text-xs text-muted-foreground bg-secondary px-2.5 py-1 rounded-full border border-border">
+          {parts.length} items
+        </span>
       </div>
 
       {layout === "grid" ? (

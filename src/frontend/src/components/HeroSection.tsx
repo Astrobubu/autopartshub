@@ -7,7 +7,6 @@ import {
   Car,
   Loader2,
   Package,
-  RefreshCw,
   Search,
   Star,
   Zap,
@@ -109,10 +108,8 @@ export function HeroSection({ onCarFound }: HeroSectionProps) {
 
   return (
     <div className="bg-background">
-      {/* ────────────────────────────────────────────────────────────────
-          COMPACT HERO BANNER (~50vh)
-      ──────────────────────────────────────────────────────────────── */}
-      <div className="relative min-h-[50vh] flex flex-col overflow-hidden">
+      {/* ── HERO BANNER ── */}
+      <div className="relative min-h-[52vh] flex flex-col overflow-hidden">
         {/* Background */}
         <div className="absolute inset-0">
           <img
@@ -120,40 +117,34 @@ export function HeroSection({ onCarFound }: HeroSectionProps) {
             alt="Toyota Fortuner"
             className="w-full h-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-white/96 via-white/88 to-white/50" />
-          <div className="absolute inset-0 bg-gradient-to-t from-white/90 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-white/97 via-white/90 to-white/55" />
+          <div className="absolute inset-0 bg-gradient-to-t from-white/95 via-transparent to-transparent" />
         </div>
 
         {/* Content */}
         <div className="relative flex-1 flex items-center">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-10 sm:py-14">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-12 sm:py-16">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
               {/* LEFT: tagline + VIN form */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, ease: "easeOut" }}
               >
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber/10 border border-amber/20 mb-4">
-                  <Car className="w-3 h-3 text-amber" />
-                  <span className="text-[11px] font-semibold text-amber tracking-wide uppercase">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-foreground/5 border border-foreground/10 mb-5">
+                  <Car className="w-3 h-3 text-foreground/70" />
+                  <span className="text-[11px] font-semibold text-foreground/70 tracking-wide uppercase">
                     Personalized Parts Experience
                   </span>
                 </div>
 
-                <h1 className="font-display text-3xl sm:text-4xl font-bold text-foreground leading-[1.1] mb-3">
+                <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-foreground leading-[1.1] mb-4">
                   Find the Perfect Parts
                   <br />
-                  <span className="relative">
-                    <span className="relative z-10">for Your Car</span>
-                    <span
-                      className="absolute bottom-1 left-0 right-0 h-2.5 rounded-full opacity-20"
-                      style={{ background: "oklch(var(--amber))" }}
-                    />
-                  </span>
+                  for Your Car
                 </h1>
 
-                <p className="text-sm text-muted-foreground mb-6 leading-relaxed max-w-sm">
+                <p className="text-sm text-muted-foreground mb-7 leading-relaxed max-w-md">
                   Enter your VIN to get a fully personalized parts catalog —
                   replacements, upgrades, and deals tailored to your exact
                   vehicle.
@@ -162,13 +153,13 @@ export function HeroSection({ onCarFound }: HeroSectionProps) {
                 {/* VIN Form */}
                 <form
                   onSubmit={handleSubmit}
-                  className="glass-card rounded-2xl p-4 shadow-card space-y-3"
+                  className="bg-card rounded-2xl p-5 shadow-card border border-border space-y-3.5"
                 >
-                  <div className="flex gap-2.5">
-                    <div className="flex-1 space-y-1">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="space-y-1.5">
                       <Label
                         htmlFor="car-name"
-                        className="text-[11px] font-medium text-foreground"
+                        className="text-xs font-medium text-foreground"
                       >
                         Car Make
                       </Label>
@@ -177,14 +168,14 @@ export function HeroSection({ onCarFound }: HeroSectionProps) {
                         placeholder="e.g. Toyota Fortuner"
                         value={carName}
                         onChange={(e) => setCarName(e.target.value)}
-                        className="rounded-xl border-border bg-background/70 focus-visible:ring-amber/40 h-10 text-sm"
+                        className="rounded-xl border-border bg-background focus-visible:ring-foreground/20 h-11 text-sm"
                         data-ocid="hero.make_input"
                       />
                     </div>
-                    <div className="flex-1 space-y-1">
+                    <div className="space-y-1.5">
                       <Label
                         htmlFor="vin"
-                        className="text-[11px] font-medium text-foreground"
+                        className="text-xs font-medium text-foreground"
                       >
                         VIN Number
                       </Label>
@@ -193,7 +184,7 @@ export function HeroSection({ onCarFound }: HeroSectionProps) {
                         placeholder="e.g. JTEBU14R060012345"
                         value={vin}
                         onChange={(e) => setVin(e.target.value.toUpperCase())}
-                        className="rounded-xl border-border bg-background/70 focus-visible:ring-amber/40 h-10 text-sm font-mono tracking-wider"
+                        className="rounded-xl border-border bg-background focus-visible:ring-foreground/20 h-11 text-sm font-mono tracking-wider"
                         data-ocid="hero.vin_input"
                       />
                     </div>
@@ -201,7 +192,7 @@ export function HeroSection({ onCarFound }: HeroSectionProps) {
 
                   {error && (
                     <div
-                      className="flex items-start gap-2 text-xs text-destructive bg-destructive/5 rounded-xl px-3 py-2 border border-destructive/20"
+                      className="flex items-start gap-2 text-xs text-destructive bg-destructive/5 rounded-xl px-3 py-2.5 border border-destructive/20"
                       data-ocid="hero.error_state"
                     >
                       <AlertCircle className="w-3.5 h-3.5 mt-0.5 flex-shrink-0" />
@@ -209,21 +200,21 @@ export function HeroSection({ onCarFound }: HeroSectionProps) {
                     </div>
                   )}
 
-                  <div className="flex gap-2 items-center">
+                  <div className="flex gap-3 items-center">
                     <Button
                       type="submit"
                       disabled={loading}
-                      className="flex-1 h-10 rounded-xl font-semibold text-sm bg-foreground text-background hover:bg-foreground/90 transition-all shadow-soft"
+                      className="flex-1 h-11 rounded-xl font-semibold text-sm bg-foreground text-background hover:bg-foreground/90 transition-all"
                       data-ocid="hero.submit_button"
                     >
                       {loading ? (
                         <>
-                          <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" />
+                          <Loader2 className="w-4 h-4 mr-2 animate-spin" />
                           Looking up...
                         </>
                       ) : (
                         <>
-                          <Search className="w-3.5 h-3.5 mr-1.5" />
+                          <Search className="w-4 h-4 mr-2" />
                           Find My Parts
                         </>
                       )}
@@ -231,9 +222,9 @@ export function HeroSection({ onCarFound }: HeroSectionProps) {
                     <button
                       type="button"
                       onClick={fillDemo}
-                      className="text-xs text-muted-foreground hover:text-amber transition-colors whitespace-nowrap"
+                      className="text-xs text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap font-medium"
                     >
-                      Try demo →
+                      Try demo
                     </button>
                   </div>
                 </form>
@@ -246,34 +237,34 @@ export function HeroSection({ onCarFound }: HeroSectionProps) {
                 transition={{ duration: 0.55, delay: 0.15, ease: "easeOut" }}
                 className="hidden lg:block"
               >
-                <div className="glass-card rounded-2xl p-5 shadow-card">
-                  <h2 className="font-display text-base font-bold text-foreground mb-1">
+                <div className="bg-card rounded-2xl p-6 shadow-card border border-border">
+                  <h2 className="font-display text-base font-bold text-foreground mb-1.5">
                     Or search directly
                   </h2>
-                  <p className="text-xs text-muted-foreground mb-3">
+                  <p className="text-xs text-muted-foreground mb-4">
                     Browse any part, accessory or service without entering your
                     VIN
                   </p>
                   <div className="relative">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
+                    <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
                     <Input
                       placeholder="Search parts, accessories, fitments..."
                       value={searchQuery}
                       onChange={handleSearch}
-                      className="pl-9 rounded-xl border-border bg-background/80 focus-visible:ring-amber/40 h-11"
+                      className="pl-10 rounded-xl border-border bg-background focus-visible:ring-foreground/20 h-11"
                       data-ocid="hero.search_input"
                     />
                   </div>
                   {searchQuery.trim().length > 1 && (
-                    <p className="text-[11px] text-muted-foreground mt-2">
+                    <p className="text-[11px] text-muted-foreground mt-2.5">
                       {searchResults.length > 0
-                        ? `${searchResults.length} result${searchResults.length !== 1 ? "s" : ""} — see below ↓`
+                        ? `${searchResults.length} result${searchResults.length !== 1 ? "s" : ""} found`
                         : "No parts found for your search"}
                     </p>
                   )}
 
                   {/* Quick stat pills */}
-                  <div className="flex gap-2 flex-wrap mt-4">
+                  <div className="flex gap-2 flex-wrap mt-5 pt-4 border-t border-border">
                     {[
                       {
                         icon: Package,
@@ -284,9 +275,9 @@ export function HeroSection({ onCarFound }: HeroSectionProps) {
                     ].map((item) => (
                       <span
                         key={item.label}
-                        className="inline-flex items-center gap-1 text-[10px] font-medium text-muted-foreground bg-secondary border border-border rounded-full px-2.5 py-1"
+                        className="inline-flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground bg-muted/50 border border-border rounded-full px-3 py-1.5"
                       >
-                        <item.icon className="w-2.5 h-2.5" />
+                        <item.icon className="w-3 h-3" />
                         {item.label}
                       </span>
                     ))}
@@ -297,18 +288,18 @@ export function HeroSection({ onCarFound }: HeroSectionProps) {
 
             {/* Mobile search — shows below form on small screens */}
             <motion.div
-              className="mt-4 lg:hidden"
+              className="mt-5 lg:hidden"
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.2 }}
             >
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
+                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
                 <Input
                   placeholder="Search parts, accessories..."
                   value={searchQuery}
                   onChange={handleSearch}
-                  className="pl-9 rounded-xl border-border bg-background/80 focus-visible:ring-amber/40 h-11"
+                  className="pl-10 rounded-xl border-border bg-card focus-visible:ring-foreground/20 h-11 shadow-card"
                   data-ocid="hero.search_input"
                 />
               </div>
@@ -346,17 +337,15 @@ export function HeroSection({ onCarFound }: HeroSectionProps) {
         </div>
       </div>
 
-      {/* ────────────────────────────────────────────────────────────────
-          SEARCH RESULTS (inline, below hero)
-      ──────────────────────────────────────────────────────────────── */}
+      {/* ── SEARCH RESULTS ── */}
       {searchQuery.trim().length > 1 && (
         <div
           ref={searchResultsRef}
-          className="py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+          className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
         >
-          <h2 className="font-display text-lg font-bold text-foreground mb-4 flex items-center gap-2">
-            <Search className="w-4 h-4 text-amber" />
-            Search results for "{searchQuery}"
+          <h2 className="font-display text-lg font-bold text-foreground mb-5 flex items-center gap-2">
+            <Search className="w-4 h-4 text-muted-foreground" />
+            Results for "{searchQuery}"
             <span className="text-sm font-normal text-muted-foreground ml-1">
               ({searchResults.length} found)
             </span>
@@ -382,32 +371,25 @@ export function HeroSection({ onCarFound }: HeroSectionProps) {
         </div>
       )}
 
-      {/* ────────────────────────────────────────────────────────────────
-          ACCESSORIES SECTION
-      ──────────────────────────────────────────────────────────────── */}
-      <AccessoriesSection />
-
-      {/* ────────────────────────────────────────────────────────────────
-          SERVICE SPOTLIGHT
-      ──────────────────────────────────────────────────────────────── */}
-      <ServiceSpotlight />
-
-      {/* ────────────────────────────────────────────────────────────────
-          POPULAR PARTS
-      ──────────────────────────────────────────────────────────────── */}
+      {/* ── POPULAR PARTS (moved above accessories for better UX) ── */}
       <section className="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-3 mb-6">
-          <div className="w-9 h-9 rounded-xl bg-foreground flex items-center justify-center text-background flex-shrink-0">
-            <ArrowUpRight className="w-4 h-4" />
+        <div className="flex items-center justify-between mb-6">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-foreground flex items-center justify-center text-background flex-shrink-0">
+              <ArrowUpRight className="w-4 h-4" />
+            </div>
+            <div>
+              <h2 className="font-display text-2xl font-bold text-foreground">
+                Popular Parts
+              </h2>
+              <p className="text-sm text-muted-foreground mt-0.5">
+                Top-rated parts across all categories
+              </p>
+            </div>
           </div>
-          <div>
-            <h2 className="font-display text-2xl font-bold text-foreground">
-              Popular Parts
-            </h2>
-            <p className="text-sm text-muted-foreground mt-0.5">
-              Top-rated parts across all categories
-            </p>
-          </div>
+          <span className="text-xs text-muted-foreground bg-secondary px-2.5 py-1 rounded-full border border-border hidden sm:block">
+            {POPULAR_PARTS.length} items
+          </span>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
           {POPULAR_PARTS.map((part, i) => (
@@ -416,14 +398,16 @@ export function HeroSection({ onCarFound }: HeroSectionProps) {
         </div>
       </section>
 
-      {/* ────────────────────────────────────────────────────────────────
-          OUT OF STOCK / REQUEST PARTS
-      ──────────────────────────────────────────────────────────────── */}
+      {/* ── ACCESSORIES ── */}
+      <AccessoriesSection />
+
+      {/* ── QUICK SERVICES ── */}
+      <ServiceSpotlight />
+
+      {/* ── OUT OF STOCK ── */}
       <OutOfStockSection />
 
-      {/* ────────────────────────────────────────────────────────────────
-          FOOTER — homepage
-      ──────────────────────────────────────────────────────────────── */}
+      {/* ── FOOTER ── */}
       <footer className="border-t border-border bg-card py-8 text-center">
         <p className="text-sm text-muted-foreground">
           © {new Date().getFullYear()}.{" "}

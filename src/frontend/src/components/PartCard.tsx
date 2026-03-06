@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   ChevronDown,
@@ -32,17 +31,14 @@ interface PartCardProps {
 const BRAND_TIER_STYLES = {
   performance: {
     chip: "bg-amber/15 text-amber-dark border border-amber/30 font-bold",
-    border: "border-l-amber",
     imageTint: "bg-amber/5",
   },
   specialty: {
     chip: "bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold",
-    border: "border-l-emerald-500",
     imageTint: "bg-emerald-50/5",
   },
   oem: {
     chip: "bg-slate-100 text-slate-600 border border-slate-200 font-medium",
-    border: "border-l-slate-300",
     imageTint: "",
   },
 } as const;
@@ -126,7 +122,7 @@ export function PartCard({ part, index, isGrid = false }: PartCardProps) {
       data-ocid={`part.item.${index + 1}`}
     >
       <div
-        className={`bg-card rounded-2xl border border-border shadow-card hover:shadow-card-hover transition-all duration-300 overflow-hidden group h-full flex flex-col border-l-[3px] ${tierStyle.border} ${hasPairings ? "cursor-pointer" : ""}`}
+        className={`bg-card rounded-2xl border border-border shadow-card hover:shadow-card-hover transition-all duration-300 overflow-hidden group h-full flex flex-col ${hasPairings ? "cursor-pointer" : ""}`}
         onClick={handleCardClick}
         onKeyDown={
           hasPairings
@@ -139,7 +135,7 @@ export function PartCard({ part, index, isGrid = false }: PartCardProps) {
         tabIndex={hasPairings ? 0 : undefined}
       >
         {/* ── Image ── */}
-        <div className="relative h-44 overflow-hidden bg-muted/30">
+        <div className="relative h-48 overflow-hidden bg-muted/20">
           <img
             src={image}
             alt={part.name}
@@ -191,7 +187,7 @@ export function PartCard({ part, index, isGrid = false }: PartCardProps) {
         </div>
 
         {/* ── Content ── */}
-        <div className="p-4 flex flex-col flex-1 gap-2.5">
+        <div className="p-4 pt-3.5 flex flex-col flex-1 gap-2">
           {/* Brand + Part Number row */}
           <div className="flex items-center justify-between gap-2">
             {part.brand && (
@@ -310,7 +306,7 @@ export function PartCard({ part, index, isGrid = false }: PartCardProps) {
                   description: "We'll notify you when this becomes available.",
                 });
               }}
-              className="w-full rounded-xl text-xs font-semibold h-9 transition-all mt-1 bg-transparent border border-amber text-amber hover:bg-amber/10"
+              className="w-full rounded-xl text-xs font-semibold h-10 transition-all mt-auto bg-muted/60 border border-border text-muted-foreground hover:bg-muted hover:text-foreground"
               data-ocid={`part.secondary_button.${index + 1}`}
             >
               Request This Part
@@ -319,12 +315,10 @@ export function PartCard({ part, index, isGrid = false }: PartCardProps) {
             <Button
               size="sm"
               onClick={handleAddToCart}
-              className={`w-full rounded-xl text-xs font-semibold h-9 transition-all mt-1 ${
+              className={`w-full rounded-xl text-xs font-semibold h-10 transition-all mt-auto ${
                 inCart
-                  ? "bg-secondary text-foreground hover:bg-secondary/80 border border-border"
-                  : isUpgrade
-                    ? "bg-amber text-white hover:bg-amber-dark shadow-amber/30"
-                    : "bg-foreground text-background hover:bg-foreground/90"
+                  ? "bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200"
+                  : "bg-foreground text-background hover:bg-foreground/90"
               }`}
               data-ocid={`part.add_button.${index + 1}`}
             >
@@ -338,7 +332,7 @@ export function PartCard({ part, index, isGrid = false }: PartCardProps) {
             <button
               type="button"
               onClick={handleCardClick}
-              className="flex items-center justify-between w-full text-[10px] text-amber font-semibold pt-1 border-t border-border/50 mt-1 hover:text-amber-dark transition-colors"
+              className="flex items-center justify-between w-full text-[10px] text-muted-foreground font-semibold pt-2 border-t border-border/50 mt-1 hover:text-foreground transition-colors"
               data-ocid={`part.toggle.${index + 1}`}
             >
               <span className="flex items-center gap-1">
@@ -362,8 +356,8 @@ export function PartCard({ part, index, isGrid = false }: PartCardProps) {
               transition={{ duration: 0.25, ease: "easeInOut" }}
               className="overflow-hidden"
             >
-              <div className="bg-amber/5 border-t border-amber/20 px-4 pb-4 pt-3">
-                <p className="text-[10px] font-semibold text-amber uppercase tracking-wider mb-2.5 flex items-center gap-1">
+              <div className="bg-muted/30 border-t border-border px-4 pb-4 pt-3">
+                <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider mb-2.5 flex items-center gap-1">
                   <ShoppingBag className="w-3 h-3" />
                   Often Bought Together
                 </p>
@@ -392,7 +386,7 @@ export function PartCard({ part, index, isGrid = false }: PartCardProps) {
                           <p className="text-[10px] font-semibold text-foreground leading-tight line-clamp-2">
                             {pairedPart.name}
                           </p>
-                          <p className="text-[10px] text-amber font-bold mt-0.5">
+                          <p className="text-[10px] text-foreground/70 font-bold mt-0.5">
                             ${pPrice.toFixed(2)}
                           </p>
                         </div>
@@ -401,8 +395,8 @@ export function PartCard({ part, index, isGrid = false }: PartCardProps) {
                           onClick={(e) => handleAddPaired(pairedPart, e)}
                           className={`flex-shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-[10px] font-bold transition-colors ${
                             pInCart
-                              ? "bg-secondary border border-border text-muted-foreground"
-                              : "bg-amber/20 hover:bg-amber/30 text-amber-dark border border-amber/30"
+                              ? "bg-emerald-50 border border-emerald-200 text-emerald-600"
+                              : "bg-foreground/5 hover:bg-foreground/10 text-foreground border border-border"
                           }`}
                           title={
                             pInCart
@@ -419,7 +413,7 @@ export function PartCard({ part, index, isGrid = false }: PartCardProps) {
                 </div>
 
                 {/* Bundle summary */}
-                <div className="flex items-center justify-between gap-2 pt-2 border-t border-amber/20">
+                <div className="flex items-center justify-between gap-2 pt-2 border-t border-border">
                   <div>
                     <p className="text-[10px] text-muted-foreground">
                       Bundle price
@@ -431,7 +425,7 @@ export function PartCard({ part, index, isGrid = false }: PartCardProps) {
                   <Button
                     size="sm"
                     onClick={handleAddBundle}
-                    className="rounded-xl text-[11px] font-bold h-8 px-3 bg-amber text-white hover:bg-amber-dark shadow-amber/30 flex-shrink-0"
+                    className="rounded-xl text-[11px] font-bold h-8 px-3 bg-foreground text-background hover:bg-foreground/90 flex-shrink-0"
                     data-ocid={`part.primary_button.${index + 1}`}
                   >
                     <ShoppingBag className="w-3 h-3 mr-1" />

@@ -1,6 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ChevronDown, ShoppingCart, Wrench } from "lucide-react";
+import { Car, ChevronDown, ShoppingCart, Wrench } from "lucide-react";
 import type { CarProfile } from "../backend";
 import { useCart } from "../context/CartContext";
 
@@ -33,8 +33,8 @@ export function Navbar({ carProfile, onCartClick, onChangeCar }: NavbarProps) {
             onClick={onChangeCar}
             className="hidden md:flex items-center gap-3 px-4 py-2 rounded-2xl bg-secondary hover:bg-muted transition-colors group"
           >
-            <div className="flex items-center gap-2">
-              <span className="text-xl">🚙</span>
+            <div className="flex items-center gap-2.5">
+              <Car className="w-4 h-4 text-muted-foreground flex-shrink-0" />
               <div className="text-left">
                 <p className="text-sm font-semibold text-foreground leading-tight">
                   {carProfile.year.toString()} {carProfile.make}{" "}
@@ -69,7 +69,7 @@ export function Navbar({ carProfile, onCartClick, onChangeCar }: NavbarProps) {
           >
             <ShoppingCart className="w-5 h-5" />
             {totalItems > 0 && (
-              <Badge className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0 text-xs rounded-full bg-amber text-foreground border-0 font-bold">
+              <Badge className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0 text-xs rounded-full bg-foreground text-background border-0 font-bold">
                 {totalItems > 99 ? "99+" : totalItems}
               </Badge>
             )}
