@@ -130,7 +130,7 @@ export function CartSheet({ open, onClose }: CartSheetProps) {
               className="flex-1 flex flex-col items-center justify-center p-8 text-center"
               data-ocid="cart.success_state"
             >
-              <div className="w-16 h-16 rounded-full bg-green-50 flex items-center justify-center mb-4">
+              <div className="w-16 h-16 rounded-full bg-amber/10 border border-amber/20 flex items-center justify-center mb-4">
                 <span className="text-3xl">✅</span>
               </div>
               <h3 className="font-display text-xl font-bold text-foreground mb-2">
@@ -258,9 +258,9 @@ export function CartSheet({ open, onClose }: CartSheetProps) {
                             <button
                               type="button"
                               onClick={() => removeFromCart(entry.part.id)}
-                              className="w-6 h-6 rounded-lg bg-background border border-red-200 flex items-center justify-center hover:bg-red-50 transition-colors ml-1"
+                              className="w-6 h-6 rounded-lg bg-background border border-destructive/20 flex items-center justify-center hover:bg-destructive/5 transition-colors ml-1"
                             >
-                              <Trash2 className="w-3 h-3 text-red-400" />
+                              <Trash2 className="w-3 h-3 text-destructive/60" />
                             </button>
                           </div>
                         </div>
@@ -402,7 +402,7 @@ export function CartSheet({ open, onClose }: CartSheetProps) {
                   Continue Shopping
                 </Button>
                 <Button
-                  className="flex-1 rounded-xl text-sm h-10 bg-foreground text-background hover:bg-foreground/90 font-semibold"
+                  className="flex-1 rounded-xl text-sm h-10 bg-amber text-white hover:bg-amber-dark font-semibold shadow-amber"
                   onClick={handleBookService}
                   disabled={booking}
                   data-ocid="cart.checkout_button"

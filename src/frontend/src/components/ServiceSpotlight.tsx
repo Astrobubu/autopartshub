@@ -18,8 +18,6 @@ interface Service {
   description: string;
   fromPrice: number;
   icon: ReactNode;
-  iconBg: string;
-  iconColor: string;
 }
 
 const SERVICES: Service[] = [
@@ -30,8 +28,6 @@ const SERVICES: Service[] = [
       "Full synthetic oil change for most vehicles. Takes under 1 hour with filter replacement.",
     fromPrice: 45,
     icon: <Droplet className="w-5 h-5" />,
-    iconBg: "bg-blue-50",
-    iconColor: "text-blue-600",
   },
   {
     id: "rim-repaint",
@@ -40,8 +36,6 @@ const SERVICES: Service[] = [
       "Professional powder coat or spray repaint for up to 4 rims. Multiple colour options.",
     fromPrice: 120,
     icon: <Settings className="w-5 h-5" />,
-    iconBg: "bg-slate-100",
-    iconColor: "text-slate-600",
   },
   {
     id: "headlight-restore",
@@ -50,8 +44,6 @@ const SERVICES: Service[] = [
       "Restore clarity to oxidized headlights. Same-day service with UV sealant coat.",
     fromPrice: 80,
     icon: <Eye className="w-5 h-5" />,
-    iconBg: "bg-amber/10",
-    iconColor: "text-amber",
   },
   {
     id: "ac-regas",
@@ -60,8 +52,6 @@ const SERVICES: Service[] = [
       "Recharge your AC refrigerant and check for leaks. Includes pressure test.",
     fromPrice: 95,
     icon: <Snowflake className="w-5 h-5" />,
-    iconBg: "bg-sky-50",
-    iconColor: "text-sky-500",
   },
   {
     id: "windshield-chip",
@@ -70,8 +60,6 @@ const SERVICES: Service[] = [
       "Invisible repair for chips up to 2cm. Prevents cracks from spreading further.",
     fromPrice: 55,
     icon: <Shield className="w-5 h-5" />,
-    iconBg: "bg-emerald-50",
-    iconColor: "text-emerald-600",
   },
   {
     id: "brake-flush",
@@ -80,8 +68,6 @@ const SERVICES: Service[] = [
       "Full brake fluid replacement with DOT4 fluid. Restores pedal feel and safety.",
     fromPrice: 65,
     icon: <Gauge className="w-5 h-5" />,
-    iconBg: "bg-red-50",
-    iconColor: "text-red-500",
   },
 ];
 
@@ -119,13 +105,11 @@ export function ServiceSpotlight() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.3, delay: i * 0.06 }}
-              className="bg-card rounded-2xl border border-border shadow-card p-4 flex items-start gap-4 hover:shadow-card-hover transition-all duration-200"
+              className="bg-card rounded-2xl border border-border shadow-card p-4 flex items-start gap-4 hover:shadow-card-hover hover:border-amber/30 transition-all duration-200"
               data-ocid={`service.item.${i + 1}`}
             >
-              {/* Icon */}
-              <div
-                className={`w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 ${service.iconBg} ${service.iconColor}`}
-              >
+              {/* Icon — unified amber/slate palette */}
+              <div className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 bg-amber/10 text-amber border border-amber/15">
                 {service.icon}
               </div>
 
@@ -145,7 +129,7 @@ export function ServiceSpotlight() {
                 <Button
                   size="sm"
                   onClick={() => handleEnquire(service.name)}
-                  className="mt-3 h-7 px-3 text-[11px] font-semibold rounded-lg bg-foreground/5 border border-border text-foreground hover:bg-foreground hover:text-background transition-colors"
+                  className="mt-3 h-7 px-3 text-[11px] font-semibold rounded-lg bg-amber/10 border border-amber/20 text-amber-dark hover:bg-amber hover:text-white hover:border-amber transition-colors"
                   data-ocid={`service.secondary_button.${i + 1}`}
                 >
                   Book / Enquire

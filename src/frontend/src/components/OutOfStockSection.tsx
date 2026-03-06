@@ -20,7 +20,7 @@ export function OutOfStockSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section header */}
         <div className="flex items-center gap-3 mb-8">
-          <div className="w-9 h-9 rounded-xl bg-foreground/5 border border-border flex items-center justify-center text-foreground/60 flex-shrink-0">
+          <div className="w-9 h-9 rounded-xl bg-secondary border border-border flex items-center justify-center text-muted-foreground flex-shrink-0">
             <Bell className="w-4.5 h-4.5" />
           </div>
           <div>
@@ -64,7 +64,7 @@ export function OutOfStockSection() {
                   />
                   <div className="absolute inset-0 bg-white/30" />
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="rotate-[-35deg] text-[9px] font-bold uppercase tracking-widest text-slate-600 bg-white/80 px-2 py-0.5 rounded-full border border-slate-300/50">
+                    <span className="rotate-[-35deg] text-[9px] font-bold uppercase tracking-widest text-muted-foreground bg-white/80 px-2 py-0.5 rounded-full border border-border">
                       Out of Stock
                     </span>
                   </div>

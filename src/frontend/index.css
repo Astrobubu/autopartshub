@@ -79,6 +79,11 @@
     --sidebar-border: 0.905 0.003 240;
     --sidebar-ring: 0.78 0.12 65;
 
+    /* Success: warm amber-green for confirmations (on-theme) */
+    --success: 0.72 0.10 75;
+    --success-light: 0.94 0.04 75;
+    --success-foreground: 0.35 0.08 60;
+
     /* Custom tokens */
     --amber: 0.78 0.12 65;
     --amber-light: 0.92 0.08 70;
@@ -87,6 +92,10 @@
     --silver: 0.72 0.008 250;
     --glass-bg: 1 0 0 / 0.82;
     --glass-border: 1 0 0 / 0.45;
+
+    /* Service icon tones — derived from amber/slate for cohesion */
+    --icon-warm: 0.92 0.06 65;
+    --icon-cool: 0.93 0.01 250;
   }
 
   * {
@@ -134,6 +143,34 @@
 
   .border-amber {
     border-color: oklch(var(--amber));
+  }
+
+  .text-amber-dark {
+    color: oklch(var(--amber-dark));
+  }
+
+  .bg-success-light {
+    background-color: oklch(var(--success-light));
+  }
+
+  .text-success {
+    color: oklch(var(--success));
+  }
+
+  .text-success-foreground {
+    color: oklch(var(--success-foreground));
+  }
+
+  .border-success {
+    border-color: oklch(var(--success) / 0.3);
+  }
+
+  .icon-warm-bg {
+    background-color: oklch(var(--icon-warm));
+  }
+
+  .icon-cool-bg {
+    background-color: oklch(var(--icon-cool));
   }
 
   .scrollbar-hide::-webkit-scrollbar {

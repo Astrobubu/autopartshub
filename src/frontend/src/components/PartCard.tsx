@@ -36,13 +36,13 @@ const BRAND_TIER_STYLES = {
     imageTint: "bg-amber/5",
   },
   specialty: {
-    chip: "bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold",
-    border: "border-l-emerald-500",
-    imageTint: "bg-emerald-50/5",
+    chip: "bg-amber/10 text-amber-dark border border-amber/20 font-bold",
+    border: "border-l-amber/60",
+    imageTint: "bg-amber/3",
   },
   oem: {
-    chip: "bg-slate-100 text-slate-600 border border-slate-200 font-medium",
-    border: "border-l-slate-300",
+    chip: "bg-secondary text-muted-foreground border border-border font-medium",
+    border: "border-l-border",
     imageTint: "",
   },
 } as const;
@@ -149,7 +149,7 @@ export function PartCard({ part, index, isGrid = false }: PartCardProps) {
           {/* Out of stock overlay */}
           {part.isOutOfStock && (
             <div className="absolute inset-0 bg-white/60 flex items-center justify-center">
-              <span className="bg-slate-800 text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wide">
+              <span className="bg-foreground text-background text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wide">
                 Out of Stock
               </span>
             </div>
@@ -169,7 +169,7 @@ export function PartCard({ part, index, isGrid = false }: PartCardProps) {
               </span>
             )}
             {part.isOnSale && savings > 0 && !part.isOutOfStock && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-500 text-white uppercase tracking-wide">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber text-white uppercase tracking-wide shadow-amber">
                 -{savings}%
               </span>
             )}
@@ -181,7 +181,7 @@ export function PartCard({ part, index, isGrid = false }: PartCardProps) {
                 className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wide ${
                   isUpgrade
                     ? "bg-amber/20 text-amber-dark border border-amber/30"
-                    : "bg-white/80 text-slate-600 border border-slate-200"
+                    : "bg-white/80 text-muted-foreground border border-border"
                 }`}
               >
                 {isUpgrade ? "Upgrade" : "OEM"}

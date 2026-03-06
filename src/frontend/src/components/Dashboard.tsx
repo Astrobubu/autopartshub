@@ -187,7 +187,7 @@ export function Dashboard({ carProfile }: DashboardProps) {
                 <span className="text-xs px-2 py-0.5 rounded-full bg-secondary text-muted-foreground font-medium border border-border">
                   {carProfile.trim}
                 </span>
-                <span className="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-medium">
+                <span className="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-amber/10 text-amber-dark border border-amber/20 font-medium">
                   <CheckCircle2 className="w-3 h-3" />
                   VIN Verified
                 </span>
@@ -268,10 +268,10 @@ export function Dashboard({ carProfile }: DashboardProps) {
               </span>
               <span className="text-muted-foreground">Categories</span>
             </div>
-            <div className="flex items-center gap-1.5 text-xs bg-red-50 border border-red-200 rounded-xl px-3 py-1.5">
-              <Tag className="w-3.5 h-3.5 text-red-500" />
-              <span className="font-semibold text-red-600">{totalOnSale}</span>
-              <span className="text-red-500">On Sale</span>
+            <div className="flex items-center gap-1.5 text-xs bg-amber/10 border border-amber/20 rounded-xl px-3 py-1.5">
+              <Tag className="w-3.5 h-3.5 text-amber" />
+              <span className="font-semibold text-amber-dark">{totalOnSale}</span>
+              <span className="text-amber-dark">On Sale</span>
             </div>
           </div>
         </motion.div>
@@ -286,8 +286,8 @@ export function Dashboard({ carProfile }: DashboardProps) {
                 onClick={() => setActiveCategory(filter.value)}
                 className={`flex-shrink-0 px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 ${
                   activeCategory === filter.value
-                    ? "bg-foreground text-background shadow-soft"
-                    : "bg-card border border-border text-muted-foreground hover:text-foreground hover:border-foreground/30"
+                    ? "bg-amber text-white shadow-amber"
+                    : "bg-card border border-border text-muted-foreground hover:text-foreground hover:border-amber/30 hover:bg-amber/5"
                 }`}
                 data-ocid="dashboard.category_filter.tab"
               >
@@ -375,7 +375,7 @@ export function Dashboard({ carProfile }: DashboardProps) {
               {wheelsReplacement.length > 0 && (
                 <div>
                   <h3 className="font-display text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-slate-400 inline-block" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground inline-block" />
                     Tyres &amp; Rubber
                   </h3>
                   <div className="section-scroll pb-3">
@@ -444,7 +444,7 @@ export function Dashboard({ carProfile }: DashboardProps) {
                   onClick={() => setActiveCategory(cat.value)}
                   className={`flex flex-col items-center gap-1.5 px-3 py-3 rounded-xl border text-center transition-all duration-200 text-xs font-semibold ${
                     activeCategory === cat.value
-                      ? "bg-foreground text-background border-foreground"
+                      ? "bg-amber text-white border-amber shadow-amber"
                       : "bg-card border-border text-foreground hover:border-amber/50 hover:bg-amber/5"
                   }`}
                   data-ocid="dashboard.category_filter.tab"
@@ -462,23 +462,35 @@ export function Dashboard({ carProfile }: DashboardProps) {
           </div>
         </motion.div>
 
-        {/* ── Footer ── */}
-        <footer className="mt-16 pt-8 border-t border-border text-center">
-          <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()}.{" "}
-            <span className="text-foreground font-medium">AutoPartsHub</span> —
-            Built with love using{" "}
-            <a
-              href={`https://caffeine.ai?utm_source=caffeine-footer&utm_medium=referral&utm_content=${encodeURIComponent(window.location.hostname)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-amber hover:underline font-medium"
-            >
-              caffeine.ai
-            </a>
-          </p>
-        </footer>
       </div>
+
+      {/* ── Footer ── */}
+      <footer className="border-t border-border bg-foreground text-background mt-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-2">
+              <div className="w-7 h-7 rounded-lg bg-amber flex items-center justify-center">
+                <Wrench className="w-3.5 h-3.5 text-white" />
+              </div>
+              <span className="font-display font-bold text-background">
+                AutoParts<span className="text-amber">Hub</span>
+              </span>
+            </div>
+            <p className="text-xs text-background/40">
+              © {new Date().getFullYear()} AutoPartsHub. All rights reserved. ·{" "}
+              Built with{" "}
+              <a
+                href={`https://caffeine.ai?utm_source=caffeine-footer&utm_medium=referral&utm_content=${encodeURIComponent(window.location.hostname)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-amber hover:underline font-medium"
+              >
+                caffeine.ai
+              </a>
+            </p>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
